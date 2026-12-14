@@ -44,4 +44,4 @@ The dev server can also be launched via `.claude/launch.json` (configured for `p
 
 - Optimizations affect `efficiency_score`/`carbon_score` by netting `tokens_saved` out of the totals before scoring; raw totals stored in `scores` are unchanged so `insights` reflects actual savings separately.
 - Scoring constants (`ENERGY_PER_TOKEN_KWH`, `CARBON_INTENSITY_GCO2_PER_KWH`, weights, baseline) are all overridable via env vars.
-- Tests import from `app.*` paths (not the top-level package paths used at runtime) — keep both import paths working.
+- The tests currently fail at collection: they import `app.database` and `app.services.calculator`, which don't exist (the real modules are `database` and `models.services.calculator`).
